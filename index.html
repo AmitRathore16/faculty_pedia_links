@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open FacultyPedia</title>
+
+    <style>
+      body { font-family: Arial, sans-serif; padding: 24px; max-width: 520px; margin: auto; }
+      .card { border: 1px solid #eee; border-radius: 14px; padding: 18px; }
+      button, a.btn {
+        display: block; width: 100%; padding: 12px 14px; margin-top: 10px;
+        border-radius: 10px; border: none; cursor: pointer; text-align: center;
+        font-size: 16px; text-decoration: none;
+      }
+      .primary { background: #111; color: #fff; }
+      .secondary { background: #f2f2f2; color: #111; }
+      .small { color: #666; font-size: 13px; margin-top: 12px; }
+      code { background: #f6f6f6; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+
+  <body>
+    <h2>FacultyPedia</h2>
+
+    <div class="card">
+      <p>Open this link in the app:</p>
+      <p id="routeText"><code>/</code></p>
+
+      <button id="openBtn" class="primary">Open in App</button>
+
+      <a id="storeBtn" class="btn secondary" href="#" target="_blank" rel="noreferrer">
+        Download App
+      </a>
+
+      <p class="small">
+        If app is installed, it will open directly.<br/>
+        Otherwise, download the app from store.
+      </p>
+    </div>
+
+    <script>
+      // ===============================
+      // CONFIG - change these later
+      // ===============================
+      const APP_SCHEME = "facultypedia"; // like facultypedia://...
+      const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.yourcompany.facultypedia";
+      const APP_STORE_URL = "https://apps.apple.com/app/idYOUR_APP_ID";
+
+      function isIOS() {
+        return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      }
+
+      function getCurrentPathAndQuery() {
+        // Works for all routes: /anything/123?x=y
+        return window.location.pathname + window.location.search;
+      }
+
+      function buildDeepLink() {
+        // Convert https://.../profile/123 -> facultypedia://profile/123
+        const pathQuery = getCurrentPathAndQuery();
+        return `${APP_SCHEME}:/${pathQuery}`; 
+        // NOTE: ":/" gives facultypedia:/profile/123 (this format works well)
+      }
+
+      // UI
+      const routeText = document.getElementById("routeText");
+      routeText.innerHTML = `<code>${window.location.pathname}</code>`;
+
+      const storeBtn = document.getElementById("storeBtn");
+      storeBtn.href = isIOS() ? APP_STORE_URL : PLAY_STORE_URL;
+
+      const openBtn = document.getElementById("openBtn");
+      openBtn.onclick = () => {
+        const deepLink = buildDeepLink();
+        window.location.href = deepLink;
+      };
+
+      // Optional auto-try open app (works better on Android than iOS)
+      // setTimeout(() => openBtn.click(), 600);
+    </script>
+  </body>
+</html>
