@@ -59,7 +59,7 @@
       function buildDeepLink() {
         // Convert https://.../profile/123 -> facultypedia://profile/123
         const pathQuery = getCurrentPathAndQuery();
-        return `${APP_SCHEME}:/${pathQuery}`; 
+        return `${APP_SCHEME}:${pathQuery}`; 
         // NOTE: ":/" gives facultypedia:/profile/123 (this format works well)
       }
 
